@@ -1,0 +1,32 @@
+export const swaggerSpec = {
+  openapi: '3.0.0',
+  info: {
+    title: 'FRUITORA E-Commerce API',
+    version: '1.0.0',
+    description: 'Production-ready REST API for FRUITORA — The Next Generation Fruit Shopping Experience.',
+  },
+  servers: [{ url: '/api/v1', description: 'API v1' }],
+  paths: {
+    '/auth/register': { post: { summary: 'Register a new customer account', tags: ['Auth'] } },
+    '/auth/login': { post: { summary: 'Login and receive JWT', tags: ['Auth'] } },
+    '/auth/me': { get: { summary: 'Get authenticated user profile', tags: ['Auth'] } },
+    '/products': { get: { summary: 'Search, filter and paginate fruit catalogue', tags: ['Products'] } },
+    '/products/{slugOrId}': { get: { summary: 'Get full product details, variants & reviews', tags: ['Products'] } },
+    '/categories': { get: { summary: 'List all 24+ fruit categories', tags: ['Categories'] } },
+    '/cart': { get: { summary: 'Get user shopping cart', tags: ['Cart'] } },
+    '/wishlist': { get: { summary: 'Get user wishlists & shopping lists', tags: ['Wishlist'] } },
+    '/orders': {
+      get: { summary: 'List customer orders', tags: ['Orders'] },
+      post: { summary: 'Create order with atomic stock & server-side pricing', tags: ['Orders'] },
+    },
+    '/payments/create-intent': { post: { summary: 'Create sandbox payment intent', tags: ['Payments'] } },
+    '/coupons/validate': { post: { summary: 'Validate coupon code', tags: ['Coupons'] } },
+    '/subscriptions': { post: { summary: 'Create recurring fruit subscription', tags: ['Subscriptions'] } },
+    '/baskets/predefined': { get: { summary: 'List predefined fruit baskets', tags: ['Baskets'] } },
+    '/loyalty': { get: { summary: 'Get Fresh Rewards balance & history', tags: ['Loyalty'] } },
+    '/recipes': { get: { summary: 'List healthy fruit recipes & journal articles', tags: ['Recipes'] } },
+    '/ai/assistant': { post: { summary: 'Chat with FRUITORA Fresh Bot', tags: ['AI'] } },
+    '/admin/analytics': { get: { summary: 'Real-time business metrics (RBAC)', tags: ['Admin'] } },
+    '/delivery/assigned': { get: { summary: 'Get assigned orders for delivery partner', tags: ['Delivery'] } },
+  },
+};

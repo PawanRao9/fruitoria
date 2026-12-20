@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /delivery
+Sitemap: https://fruitora.com/sitemap.xml

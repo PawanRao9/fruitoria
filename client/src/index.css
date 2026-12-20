@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
+    background-color: #FFF9EF;
+    color: #202820;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.glass-panel {
+  background: rgba(255, 249, 239, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(18, 61, 42, 0.08);
+}
+
+.glass-dark {
+  background: rgba(18, 61, 42, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(199, 232, 107, 0.24);
+}
+
+.editorial-gradient {
+  background: radial-gradient(circle at 18% 20%, rgba(199, 232, 107, 0.16), transparent 45%),
+              radial-gradient(circle at 82% 75%, rgba(85, 169, 91, 0.18), transparent 50%),
+              #123D2A;
+}
+
+.magnetic-btn {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background-color 0.25s ease;
+}
+
+.magnetic-btn:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.magnetic-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(18, 61, 42, 0.22);
+  border-radius: 9999px;
+}

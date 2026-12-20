@@ -1,0 +1,31 @@
+name: FRUITORA CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:8
+        ports:
+          - 27017:27017
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm --prefix server ci && npm --prefix client ci
+      - run: npm --prefix server run build
+      - run: npm --prefix client run build
+      - run: npm --prefix server run seed
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/fruitora
+      - run: npm --prefix server test
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/fruitora
+      - run: npm --prefix client test
