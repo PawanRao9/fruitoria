@@ -86,8 +86,11 @@ export function createApp() {
 
   // Serve built React frontend when present (single-image & production mode)
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
-  const publicDir = path.resolve(__dirname, '../../public');
-  if (fs.existsSync(publicDir)) {
+  const publicDir = [
+    path.resolve(__dirname, '../public'),
+    path.resolve(process.cwd(), 'public'),
+  ].find((dir) => fs.existsSync(dir));
+  if (publicDir) {
     app.use(express.static(publicDir));
     app.get('*', (req, res, next) => {
       if (req.path.startsWith('/api') || req.path.startsWith('/socket.io')) return next();

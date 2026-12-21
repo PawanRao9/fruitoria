@@ -3,10 +3,12 @@ import { createApp } from './app.js';
 import { connectDB } from './config/db.js';
 import { env } from './config/env.js';
 import { initSocket } from './sockets/socket.js';
+import { seedIfEmpty } from './seed/seed.js';
 
 async function start() {
   try {
     await connectDB();
+    await seedIfEmpty();
     const app = createApp();
     const server = http.createServer(app);
     initSocket(server);

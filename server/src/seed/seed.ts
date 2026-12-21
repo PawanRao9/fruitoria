@@ -518,7 +518,7 @@ const RAW_PRODUCTS = [
   },
 ];
 
-async function seed() {
+export async function seed() {
   await connectDB();
   console.log('Seeding FRUITORA database...');
 
@@ -895,10 +895,21 @@ async function seed() {
   }
 
   console.log(`Seeded ${createdCategories.length} categories and ${createdProducts.length} products.`);
-  process.exit(0);
 }
 
-seed().catch((err) => {
-  console.error('Seed failed:', err);
-  process.exit(1);
-});
+export async function seedIfEmpty() {
+  const count = await Product.countDocuments();
+  if (count === 0) {
+    await seed();
+  }
+}
+
+const isDirectRun = process.argv[1]?.includes('seed');
+if (isDirectRun) {
+  seed()
+    .then(() => process.exit(0))
+    .catch((err) => {
+      console.error('Seed failed:', err);
+      process.exit(1);
+    });
+}
