@@ -58,3 +58,10 @@ npm --prefix client test
 ```bash
 docker compose up --build
 ```
+
+
+## Docker image
+use - docker pull pawanrao09/frutoria:1.0.1 
+- the latest image is been deployed, so u can pull the image from directly provider pawanrao09.
+use - docker run pawanrao09/frutoria:1.0.1
+- it will help full for running the image in your local
